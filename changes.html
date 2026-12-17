@@ -7,8 +7,8 @@
 <title>มีอะไรใหม่ — eDoc Helper</title>
 <meta name="description" content="การเปลี่ยนแปลงทั้งหมดของ eDoc Helper ล่าสุดอยู่บนสุด">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/sarabun-thai-400.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,6 +18,7 @@
   <nav class="menu"><a href="index.html#features">ฟีเจอร์</a><a href="docs.html">คู่มือ</a><a href="changes.html" aria-current="page">มีอะไรใหม่</a><a href="privacy.html">ความเป็นส่วนตัว</a><a href="index.html#faq">คำถามพบบ่อย</a></nav>
   <a class="btn sm" href="index.html#install">ติดตั้ง</a>
 </div></header>
+<main>
 
 <div class="wrap docs">
   <nav class="side" aria-label="สารบัญ">
@@ -387,7 +388,7 @@
         <li data-note="2026-10-12">ดูย่อบอกเมื่อเลขที่หนังสือเปลี่ยน · แถวมีลำดับ</li>
         <li data-note="2026-10-12">ออกจากระบบแล้วทุกหน้าจอว่างทันที · ถาม eDoc ทีละครั้ง ไม่เพิ่มภาระให้ระบบ</li>
       </ul>
-        <figure class="chg"><img src="img/changes/2026-10-12-1.webp" alt="เปิดไม่ได้: รายการเรื่องที่ eDoc เปิดไม่ได้ พร้อมคัดลอกรายงานและตรวจซ้ำ" loading="lazy" width="566" height="176"><figcaption>เปิดไม่ได้: รายการเรื่องที่ eDoc เปิดไม่ได้ พร้อมคัดลอกรายงานและตรวจซ้ำ</figcaption></figure>
+        <figure class="chg"><img src="img/changes/2026-10-12-1.webp" alt="เปิดไม่ได้: รายการเรื่องที่ eDoc เปิดไม่ได้ พร้อมคัดลอกรายงานและตรวจซ้ำ" loading="lazy" width="539" height="198"><figcaption>เปิดไม่ได้: รายการเรื่องที่ eDoc เปิดไม่ได้ พร้อมคัดลอกรายงานและตรวจซ้ำ</figcaption></figure>
       </div>
     </section>
 
@@ -401,7 +402,7 @@
         <li data-note="2026-10-11">รวม eDoc v2 · เส้นทางเอกสารบอกเวลาแต่ละขั้น · อาจเกี่ยวข้อง · เรื่องที่ฉันเสนอที่รอนาน</li>
       </ul>
         <figure class="chg"><img src="img/changes/2026-10-11-1.webp" alt="บอร์ดตามสถานะของฉัน ลากการ์ดเพื่อเปลี่ยนสถานะ" loading="lazy" width="1136" height="569"><figcaption>บอร์ดตามสถานะของฉัน ลากการ์ดเพื่อเปลี่ยนสถานะ</figcaption></figure>
-        <figure class="chg"><img src="img/changes/2026-10-11-2.webp" alt="ช่องรายละเอียด: สถานะ แฟ้ม พักไว้ บันทึกของฉัน และเส้นทางเอกสาร" loading="lazy" width="574" height="593"><figcaption>ช่องรายละเอียด: สถานะ แฟ้ม พักไว้ บันทึกของฉัน และเส้นทางเอกสาร</figcaption></figure>
+        <figure class="chg"><img src="img/changes/2026-10-11-2.webp" alt="ช่องรายละเอียด: สถานะ แฟ้ม พักไว้ บันทึกของฉัน และเส้นทางเอกสาร" loading="lazy" width="515" height="561"><figcaption>ช่องรายละเอียด: สถานะ แฟ้ม พักไว้ บันทึกของฉัน และเส้นทางเอกสาร</figcaption></figure>
         <figure class="chg"><img src="img/changes/2026-10-11-3.webp" alt="Ctrl+K ค้นหาและสั่งงานได้จากทุกที่" loading="lazy" width="664" height="207"><figcaption>Ctrl+K ค้นหาและสั่งงานได้จากทุกที่</figcaption></figure>
       </div>
     </section>
@@ -432,6 +433,7 @@
     </section>
   </article>
 </div>
+</main>
 
 <footer><div class="wrap">
   <span>eDoc Helper</span><a href="index.html">หน้าแรก</a><a href="docs.html">คู่มือ</a><a href="changes.html">มีอะไรใหม่</a>

@@ -7,8 +7,8 @@
 <title>ความเป็นส่วนตัว — eDoc Helper</title>
 <meta name="description" content="นโยบายความเป็นส่วนตัวและคำอธิบายสิทธิ์ของ eDoc Helper">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/sarabun-thai-400.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +17,7 @@
   <nav class="menu"><a href="index.html#features">ฟีเจอร์</a><a href="docs.html">คู่มือ</a><a href="changes.html">มีอะไรใหม่</a><a href="privacy.html" aria-current="page">ความเป็นส่วนตัว</a><a href="index.html#faq">คำถามพบบ่อย</a></nav>
   <a class="btn sm" href="index.html#install">ติดตั้ง</a>
 </div></header>
+<main>
 
 <div class="wrap docs">
   <nav class="side" aria-label="สารบัญ">
@@ -61,7 +62,7 @@
     <section id="where">
       <h2>เก็บที่ไหน นานเท่าไร</h2>
       <p>ในพื้นที่เก็บข้อมูลของส่วนขยายบนเบราว์เซอร์นี้ (chrome.storage และ IndexedDB) แยกตามผู้ใช้ eDoc ข้อมูลไม่ได้เข้ารหัสบนเครื่อง — ถ้าใช้เครื่องร่วมกัน ควรใช้ Chrome profile แยกต่อคน</p>
-      <p>สำเนาหนังสือของผู้ที่ไม่ได้เข้าใช้นานเกินจำนวนวันที่กำหนดในตั้งค่าถูกลบเอง ข้อมูลทั้งหมดหายไปเมื่อลบส่วนขยาย</p>
+      <p>ข้อมูลเก็บไว้ตลอดที่ติดตั้งส่วนขยาย ลบของตัวเองได้ที่แผงด้านข้าง → ตั้งค่า → ล้างข้อมูล และข้อมูลทั้งหมดหายไปเมื่อลบส่วนขยาย</p>
     </section>
 
     <section id="never">
@@ -96,7 +97,7 @@
       <h2>การควบคุมของคุณ</h2>
       <ul>
         <li>ก่อนเริ่มใช้: ตัวช่วยไม่อ่านอะไรจนกว่าคุณจะกด “ยอมรับและเริ่มใช้”</li>
-        <li>ปิดตัวช่วยชั่วคราว: สวิตช์ eDoc Helper มุมบนซ้ายของกล่องหนังสือ — หน้า eDoc กลับเป็นแบบเดิม แต่สำเนาในเครื่องยังอัปเดตเบื้องหลังระหว่างที่เข้าสู่ระบบ eDoc อยู่ ถ้าต้องการหยุดทั้งหมด ให้ปิดส่วนขยายที่ chrome://extensions</li>
+        <li>ปิดตัวช่วยชั่วคราว: สวิตช์ eDoc Helper มุมบนซ้ายของกล่องหนังสือ — หน้า eDoc กลับเป็นแบบเดิม แต่สำเนาในเครื่องยังอัปเดตเบื้องหลังระหว่างที่เปิดหน้า eDoc ไว้อย่างน้อยหนึ่งแท็บ (และหยุดเองราว 2 นาทีหลังปิดแท็บสุดท้าย) ถ้าต้องการหยุดทั้งหมด ให้ปิดส่วนขยายที่ chrome://extensions</li>
         <li>ส่งออก ล้างแคช หรือลบสถานะและบันทึก: แผงด้านข้าง → ตั้งค่า</li>
         <li>ลบทุกอย่าง: ลบส่วนขยายออกจากเบราว์เซอร์</li>
       </ul>
@@ -115,8 +116,8 @@
         <li><b>Asked first.</b> On first use the helper shows what it uses and stores, and reads nothing until you click “ยอมรับและเริ่มใช้” (Agree and start).</li>
         <li><b>No server, no tracking.</b> There is no extension server, no analytics, no advertising and no remote code. Nothing is sent to the developer or any third party. The extension talks only to eDoc (edoc.cmu.ac.th and api.cmu.ac.th) and eDoc's attachment storage.</li>
         <li><b>What it uses.</b> Your eDoc session, reused while eDoc is open to read your documents as you; it is kept in memory (including Chrome's memory-only session storage) and never written to disk. Your name, CMU account, employee ID, position and unit from eDoc, to keep each eDoc user's data apart. The documents, approval routes, replies and published documents eDoc already shows you.</li>
-        <li><b>What it stores, and where.</b> A local copy of your documents (including PR, PO and invoice numbers and amounts read from them), your own statuses, notes, snoozes and settings, and when you last opened each inbox, in this browser only (chrome.storage and IndexedDB), kept separately for each eDoc user. It is not encrypted on the device, so people who share a computer should use separate Chrome profiles. The local copy of a user inactive for 60 days (adjustable) is deleted automatically.</li>
-        <li><b>Changes to eDoc's own page requests.</b> While the helper is on, eDoc's inbox request asks only for documents newer than the helper's local copy, and eDoc's empty opening search on its search page is answered locally with an empty result. Switch the helper off and eDoc's pages and requests work exactly as before. The switch controls the helper on eDoc's pages; the background update of the local copy continues while you are signed in to eDoc. Turn the extension off in chrome://extensions to stop it entirely.</li>
+        <li><b>What it stores, and where.</b> A local copy of your documents (including PR, PO and invoice numbers and amounts read from them), your own statuses, notes, snoozes and settings, and when you last opened each inbox, in this browser only (chrome.storage and IndexedDB), kept separately for each eDoc user. It is not encrypted on the device, so people who share a computer should use separate Chrome profiles. It is kept for as long as the extension is installed: each user can delete their own data in the side panel (Settings → Clear data: the document copy, or your own statuses and notes), and removing the extension deletes all of it.</li>
+        <li><b>Changes to eDoc's own page requests.</b> While the helper is on, eDoc's inbox request asks only for documents newer than the helper's local copy, and eDoc's empty opening search on its search page is answered locally with an empty result. Switch the helper off and eDoc's pages and requests work exactly as before. The switch controls the helper on eDoc's pages; the background update of the local copy continues while at least one eDoc tab is open, and stops about two minutes after the last one closes. Turn the extension off in chrome://extensions to stop it entirely.</li>
         <li><b>Your control.</b> Switch the helper off at the top of the inbox; export, clear the cache or delete your statuses and notes in the side panel's settings; remove the extension to delete everything.</li>
         <li><b>Use of data.</b> Data is used only to help you work with eDoc. It is not sold, transferred or used for any other purpose, including creditworthiness or lending. The use of information received from eDoc by eDoc Helper adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</li>
       </ul>
@@ -125,6 +126,7 @@
   </article>
 </div>
 
+</main>
 <footer><div class="wrap">
   <span>eDoc Helper</span><a href="index.html">หน้าแรก</a><a href="docs.html">คู่มือ</a><a href="changes.html">มีอะไรใหม่</a>
   <span class="sp"></span><span>ไม่ใช่ผลิตภัณฑ์ทางการของมหาวิทยาลัยเชียงใหม่ / ITSC</span>

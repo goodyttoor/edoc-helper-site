@@ -7,8 +7,8 @@
 <title>eDoc Helper — ใช้ CMU e-Document ได้เร็วขึ้น เป็นระเบียบขึ้น</title>
 <meta name="description" content="ผู้ช่วยสำหรับ CMU e-Document v3: หนังสือเข้าแสดงทันที ค้นหา กรอง จัดแฟ้ม และติดตามงาน — ข้อมูลอยู่ในเครื่องของคุณ">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/sarabun-thai-400.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +30,7 @@
 
   <div class="wrap pillars">
     <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>เร็ว</h3><p>หนังสือเข้าแสดงจากข้อมูลในเครื่องภายในเสี้ยววินาที ไม่ต้องรอ eDoc โหลดทั้งหน้า และค้นหาได้จากทุกหน้าด้วย <kbd>Ctrl</kbd> <kbd>K</kbd></p></div>
-    <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div><h3>เป็นระเบียบ</h3><p>ตั้งสถานะ ใส่แฟ้ม จดบันทึก และพักเรื่องไว้ก่อน ดูเป็นรายการ บอร์ด หรือการ์ด — ของคุณเอง ไม่กระทบคนอื่น</p></div>
+    <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div><h3>เป็นระเบียบ</h3><p>ตั้งสถานะ จดบันทึก และพักเรื่องไว้ก่อน (ของคุณเอง ไม่กระทบคนอื่น) จัดเข้าแฟ้มของ eDoc ได้ด้วยการลากวาง ดูเป็นรายการ บอร์ด หรือการ์ด</p></div>
     <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>ปลอดภัยและเป็นส่วนตัว</h3><p>ไม่แก้ไข ไม่ส่ง ไม่อนุมัติแทนคุณ — เขียนลง eDoc แค่แฟ้มหนังสือเมื่อคุณสั่ง ไม่มีเซิร์ฟเวอร์ของส่วนขยาย ข้อมูลอยู่ในเบราว์เซอร์ของคุณ</p></div>
   </div>
 
@@ -84,7 +84,7 @@
     <div class="grid3">
       <div class="mini"><h4>พิมพ์ บันทึก PDF และไฟล์แนบ (zip)</h4><p>พิมพ์หรือบันทึก PDF รายละเอียดและเส้นทางเอกสาร — เลือกหลายเรื่องแล้วดาวน์โหลดใบสรุปและไฟล์แนบทุกไฟล์เป็น zip เดียว</p></div>
       <div class="mini"><h4>งานตั้งหนี้</h4><p>เห็นเลข PR / PO / INV (กดคัดลอก) และจำนวนเงิน พร้อมเตือน ⚠ PO/INV ซ้ำ เมื่อเรื่องอื่นมีเลขเดียวกัน</p></div>
-      <div class="mini"><h4>คัดลอกลิงก์</h4><p>ลิงก์ของ eDoc เอง หรือลิงก์ที่ผู้รับที่มี eDoc Helper ค้นเจอทันที — ทีละเรื่องหรือหลายเรื่องพร้อมกัน และส่งออก Excel ได้</p></div>
+      <div class="mini"><h4>คัดลอกลิงก์</h4><p>ลิงก์ของ eDoc เอง หรือลิงก์ที่ผู้รับที่มี eDoc Helper ค้นเจอทันที — ทีละเรื่องหรือหลายเรื่องพร้อมกัน และส่งออก Excel (CSV) ได้</p></div>
       <div class="mini"><h4>แจ้งเตือนหนังสือใหม่</h4><p>เลือกได้: ปิด เฉพาะเรื่องด่วน หรือทุกเรื่อง — บอกแค่จำนวน ไม่แสดงชื่อเรื่อง</p></div>
       <div class="mini"><h4>กล่องอื่นของคุณ</h4><p>เห็นว่ามีเรื่องรอในกล่องหน่วยงานที่คุณมีบทบาทกี่เรื่อง โดยไม่ต้องสลับไปดูทีละกล่อง</p></div>
       <div class="mini"><h4>ข้อความตอบกลับ</h4><p>รายการข้อความตอบกลับแสดงทันทีเหมือนหนังสือเข้า ค้นหาและจัดสถานะได้ เรื่องที่ผู้รับกดทราบแล้วขึ้น ✓ ทราบแล้ว</p></div>
@@ -99,10 +99,10 @@
     <div class="sec-h"><h2>เริ่มใช้ได้ใน 1 นาที</h2><p>ไม่ต้องสมัคร ไม่ต้องตั้งค่าเซิร์ฟเวอร์ ใช้การเข้าสู่ระบบ eDoc เดิมของคุณ</p></div>
     <div class="steps">
       <div class="step"><h4>ติดตั้ง</h4><p>กด <b>เพิ่มลงใน Chrome</b> จาก Chrome Web Store (Edge: อนุญาตส่วนขยายจากร้านค้าอื่นก่อนหนึ่งครั้ง)</p></div>
-      <div class="step"><h4>เข้า eDoc ตามปกติ</h4><p>เปิด edoc.cmu.ac.th และเข้าสู่ระบบ — ตัวช่วยแสดงบนหน้าหนังสือเข้าเอง</p></div>
+      <div class="step"><h4>เข้า eDoc แล้วกดยอมรับ</h4><p>เปิด edoc.cmu.ac.th และเข้าสู่ระบบ — ครั้งแรกตัวช่วยบอกว่าใช้ข้อมูลอะไร กด <b>ยอมรับและเริ่มใช้</b> แล้วตัวช่วยจะแสดงบนหน้าหนังสือเข้า</p></div>
       <div class="step"><h4>ตั้งค่าเริ่มต้น</h4><p>เลือกมุมมองและการแจ้งเตือนใน 4 ขั้นสั้น ๆ แล้วดูทัวร์ 1 นาทีบนหน้าจริงของคุณ</p></div>
     </div>
-    <p style="text-align:center;margin-top:32px"><a class="btn" href="#">เพิ่มลงใน Chrome — ฟรี</a></p>
+    <p style="text-align:center;margin-top:32px"><span class="btn soon" data-store-link aria-disabled="true">เร็ว ๆ นี้ใน Chrome Web Store</span></p>
   </div></section>
 
   <section class="band soft"><div class="wrap">
@@ -122,12 +122,12 @@
     <details class="qa"><summary>ใช้กับ Microsoft Edge ได้ไหม</summary><p>ได้ ติดตั้งจาก Chrome Web Store โดยกด “อนุญาตส่วนขยายจากร้านค้าอื่น” ใน Edge หนึ่งครั้ง</p></details>
     <details class="qa"><summary>ถ้า eDoc ช้าหรือปิดปรับปรุง ใช้ได้ไหม</summary><p>รายการจากข้อมูลในเครื่องยังเปิดดูและค้นหาได้ ตัวช่วยจะบอกว่าข้อมูลอัปเดตล่าสุดเมื่อไร และลองใหม่เองเมื่อ eDoc กลับมา</p></details>
     <details class="qa"><summary>ปิดตัวช่วยชั่วคราวได้ไหม</summary><p>ได้ กดสวิตช์ eDoc Helper มุมบนซ้ายของกล่อง หน้าจะกลับเป็น eDoc เดิมทันที กดอีกครั้งเพื่อเปิด</p></details>
-    <details class="qa"><summary>ข้อมูลของฉันหายได้ไหม</summary><p>ข้อมูลอยู่ในเบราว์เซอร์ หากลบส่วนขยายหรือล้างข้อมูลเบราว์เซอร์จะหายไป แนะนำส่งออกสำรองไว้เป็นครั้งคราว (แผงด้านข้าง → ตั้งค่า → สำรองแฟ้ม สถานะ และบันทึก)</p></details>
+    <details class="qa"><summary>ข้อมูลของฉันหายได้ไหม</summary><p>ข้อมูลอยู่ในเบราว์เซอร์ หากลบส่วนขยายหรือล้างข้อมูลเบราว์เซอร์จะหายไป แนะนำส่งออกสำรองไว้เป็นครั้งคราว (แผงด้านข้าง → ตั้งค่า → สำรองสถานะและบันทึก — แฟ้มอยู่ใน eDoc เองจึงไม่หาย)</p></details>
   </div></section>
 
   <section class="cta-band soft" style="background:var(--soft)"><div class="wrap">
     <h2>ลองใช้กับกล่องหนังสือของคุณวันนี้</h2><p>ฟรี ใช้การเข้าสู่ระบบ eDoc เดิม ปิดได้ทุกเมื่อ</p>
-    <a class="btn" href="#">เพิ่มลงใน Chrome — ฟรี</a>
+    <span class="btn soon" data-store-link aria-disabled="true">เร็ว ๆ นี้ใน Chrome Web Store</span>
   </div></section>
 </main>
 
@@ -139,7 +139,7 @@
 <script>
 // Clips play only while on screen; with reduced motion they stay on their poster frame.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause() })
+const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting && !still && !e.target.dataset.paused ? e.target.play().catch(() => {}) : e.target.pause() })
 document.querySelectorAll('video.clip').forEach(v => { if (still) v.removeAttribute('autoplay'); io.observe(v) })
 </script>
 <script src="site.js" defer></script>

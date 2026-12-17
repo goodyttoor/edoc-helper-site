@@ -24,3 +24,18 @@
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll)
   requestAnimationFrame(check)
 })()
+
+// Looping demos (WCAG 2.2.2): each has a pause / play button; with reduced motion they start paused.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.querySelectorAll('video.clip').forEach(v => {
+    const box = v.parentElement; box.classList.add('clipwrap')
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'clip-toggle'
+    const show = () => { const on = !v.paused; b.textContent = on ? '❚❚ หยุด' : '▶ เล่น'; b.setAttribute('aria-label', on ? 'หยุดภาพเคลื่อนไหว' : 'เล่นภาพเคลื่อนไหว') }
+    // (the user's own pause holds: the on-screen observer in index.html leaves a clip marked paused alone)
+    b.addEventListener('click', () => { if (v.paused) { delete v.dataset.paused; void v.play() } else { v.dataset.paused = '1'; v.pause() } })
+    v.addEventListener('play', show); v.addEventListener('pause', show)
+    if (still) { v.removeAttribute('autoplay'); v.pause() }
+    box.append(b); show()
+  })
+})()
